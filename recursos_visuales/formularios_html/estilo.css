@@ -1,0 +1,641 @@
+/*
+   VARIABLES DE COLOR (Paleta del Spa)
+   */
+:root {
+  --color-gold: #D4AF37;
+  --color-gold-light: #E8C870;
+  --color-gold-dark: #B8941F;
+  --color-turquoise: #5DBFA1;
+  --color-turquoise-light: #7DD4BD;
+  --color-turquoise-dark: #3DA385;
+  --color-white: #FFFFFF;
+  --color-cream: #FAF8F3;
+  --color-dark: #2C2C2C;
+  --color-gray: #666666;
+  --color-light-gray: #F5F5F5;
+  --shadow-soft: 0 2px 20px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 4px 30px rgba(0, 0, 0, 0.12);
+  --shadow-strong: 0 10px 50px rgba(0, 0, 0, 0.15);
+}
+
+/*
+   RESET Y BASE
+   */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  line-height: 1.6;
+  color: var(--color-dark);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*
+   CONTENEDOR DE PÁGINA CON IMAGEN DE FONDO
+   */
+.form-page-wrapper {
+  min-height: 100vh;
+  background-image: url('imagenes/fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.form-page-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+/*
+   CONTENEDOR PRINCIPAL
+   */
+.form-main-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1300px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/*
+  TARJETA DEL FORMULARIO
+   */
+.form-card {
+  background: var(--color-white);
+  border-radius: 25px;
+  box-shadow: var(--shadow-strong);
+  overflow: hidden;
+}
+
+/* Encabezado del formulario */
+.form-header {
+  background: linear-gradient(135deg, var(--color-turquoise-dark), var(--color-turquoise));
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 4px solid var(--color-gold);
+}
+
+.form-header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.form-logo {
+  max-width: 140px;         /* Aumenta el tamaño máximo */
+  height: auto;
+  margin-bottom: 1rem;      /* Espacio debajo del logo */
+  border-radius: 12px;      /* Bordes ligeramente redondeados */
+  background: var(--color-white); /* Fondo blanco para destacar el logo */
+  padding: 0.5rem;          /* Espacio interno */
+}
+
+.form-main-title {
+  color: var(--color-white);
+  font-size: 2rem;
+  margin: 0;
+}
+
+.form-subtitle {
+  color: var(--color-white);
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+/*
+  FORMULARIO DE RESERVA
+   */
+.booking-form {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-heading {
+  color: var(--color-turquoise-dark);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: 0.95rem;
+  color: var(--color-dark);
+}
+
+/* Inputs del formulario */
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  border: 2px solid var(--color-light-gray);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  transition: all 0.3s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--color-turquoise);
+  box-shadow: 0 0 0 4px rgba(93, 191, 161, 0.1);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235DBFA1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-gray);
+  opacity: 0.5;
+}
+
+/*
+   ESTILOS DEL CALENDARIO
+   */
+.calendar-wrapper {
+  background: var(--color-cream);
+  border: 2px solid var(--color-light-gray);
+  border-radius: 15px;
+  padding: 1.5rem;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-nav-button {
+  background: var(--color-cream);
+  color: var(--color-turquoise-dark);
+  border: 2px solid var(--color-light-gray);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-nav-button:hover,
+.calendar-nav-button:focus {
+  border-color: var(--color-turquoise);
+  background: var(--color-turquoise-light);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.calendar-month-year {
+  font-size: 1.1rem;
+  color: var(--color-turquoise-dark);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-gray);
+  padding: 0.3rem;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--color-dark);
+  background: var(--color-white);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.calendar-day:hover {
+  background: var(--color-turquoise-light);
+  color: var(--color-white);
+  transform: scale(1.05);
+}
+
+.calendar-day-empty {
+  background: transparent;
+  cursor: default;
+}
+
+.calendar-day-empty:hover {
+  background: transparent;
+  transform: none;
+}
+
+.calendar-day-selected {
+  background: var(--color-gold);
+  color: var(--color-white);
+  border-color: var(--color-gold-dark);
+}
+
+.calendar-day-selected:hover {
+  background: var(--color-gold-dark);
+}
+
+/*
+   HORARIOS DISPONIBLES
+   */
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.8rem;
+}
+
+.time-radio {
+  display: none;
+}
+
+.time-slot {
+  padding: 0.8rem 1rem;
+  text-align: center;
+  background: var(--color-cream);
+  border: 2px solid var(--color-light-gray);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.time-slot:hover {
+  border-color: var(--color-turquoise);
+  background: var(--color-turquoise-light);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.time-radio:checked + .time-slot {
+  background: var(--color-gold);
+  border-color: var(--color-gold-dark);
+  color: var(--color-white);
+}
+
+/*
+  BOTÓN DE ENVIAR
+   */
+.form-actions {
+  margin-top: 1rem;
+}
+
+.form-submit-button {
+  width: 100%;
+  padding: 1.2rem 2rem;
+  font-size: 1.2rem;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+  color: var(--color-white);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-medium);
+}
+
+.form-submit-button:hover {
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-strong);
+}
+
+.form-submit-button:active {
+  transform: translateY(0);
+}
+
+/*
+   PIE DE PÁGINA
+   */
+.form-footer {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-light-gray);
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  color: var(--color-gray);
+}
+
+.footer-link {
+  color: var(--color-turquoise);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-turquoise-dark);
+  text-decoration: underline;
+}
+
+/*
+   TARJETA DE INFORMACIÓN (Lado derecho)
+   */
+.info-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-strong);
+  border: 3px solid var(--color-gold);
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.info-icon {
+  font-size: 3rem;
+  text-align: center;
+}
+
+.info-title {
+  font-size: 1.8rem;
+  color: var(--color-turquoise-dark);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.info-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-feature {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.feature-content {
+  flex-grow: 1;
+}
+
+.feature-title {
+  color: var(--color-turquoise-dark);
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.feature-description {
+  color: var(--color-gray);
+  font-size: 0.9rem;
+}
+
+.info-contact {
+  background: linear-gradient(135deg, var(--color-turquoise-light), var(--color-turquoise));
+  padding: 1.5rem;
+  border-radius: 15px;
+  text-align: center;
+  color: var(--color-white);
+}
+
+.contact-title {
+  color: var(--color-white);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.contact-detail {
+  color: var(--color-white);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+/*
+   DISEÑO RESPONSIVO
+   */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .form-main-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .form-page-wrapper {
+    padding: 2rem 1rem;
+  }
+}
+
+/* Móvil */
+@media (max-width: 768px) {
+  .form-page-wrapper {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .form-card,
+  .info-card {
+    border-radius: 20px;
+  }
+
+  .form-header {
+    padding: 1.5rem;
+  }
+
+  .form-main-title {
+    font-size: 1.6rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .form-logo {
+    max-width: 100px;
+  }
+
+  .booking-form {
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .section-heading {
+    font-size: 1.2rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .calendar-wrapper {
+    padding: 1rem;
+  }
+
+  .calendar-day {
+    font-size: 0.85rem;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  }
+
+  .time-slot {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .form-submit-button {
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  .info-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .info-title {
+    font-size: 1.5rem;
+  }
+
+  .info-icon {
+    font-size: 2.5rem;
+  }
+
+  .feature-icon {
+    font-size: 1.8rem;
+  }
+
+  .feature-title {
+    font-size: 1rem;
+  }
+
+  .feature-description {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-main-title {
+    font-size: 1.4rem;
+  }
+
+  .calendar-month-year {
+    font-size: 1rem;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .info-features {
+    gap: 1.2rem;
+  }
+}
+
+/*
+   SCROLL SUAVE
+   */
+html {
+  scroll-behavior: smooth;
+}
+
+/*
+  ACCESIBILIDAD
+   */
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}

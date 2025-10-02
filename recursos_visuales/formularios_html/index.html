@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva tu Cita - Stilo Lik Estética</title>
+  
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="form-page-wrapper">
+    
+    <!-- Contenedor del formulario -->
+    <div class="form-main-container">
+      
+      <!-- Lado izquierdo - Formulario -->
+      <div class="form-card">
+        
+        <!-- Encabezado del formulario -->
+        <div class="form-header">
+          <div class="form-header-content">
+            <img src="imagenes/logo-png.jpg" alt="Stilo Lik Estética" class="form-logo">
+            <h1 class="form-main-title">Reserva tu Cita</h1>
+            <p class="form-subtitle">Completa el formulario para agendar</p>
+          </div>
+        </div>
+
+        <!-- Cuerpo del formulario -->
+        <form class="booking-form" action="#" method="POST">
+          
+          <!-- Sección de información personal -->
+          <div class="form-section">
+            <h2 class="section-heading">Información Personal</h2>
+            
+            <div class="form-group">
+              <label for="nombre" class="form-label">Nombre Completo</label>
+              <input 
+                type="text" 
+                id="nombre" 
+                name="nombre" 
+                class="form-input"
+                placeholder="Tu nombre completo"
+                required
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  class="form-input"
+                  placeholder="tu@email.com"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="telefono" class="form-label">Celular</label>
+                <input 
+                  type="tel" 
+                  id="telefono" 
+                  name="telefono" 
+                  class="form-input"
+                  placeholder="3001234567"
+                  required
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección de selección de servicio -->
+          <div class="form-section">
+            <h2 class="section-heading">Servicio</h2>
+            
+            <div class="form-group">
+              <label for="servicio" class="form-label">¿Qué servicio deseas?</label>
+              <select id="servicio" name="servicio" class="form-select" required>
+                <option value="">Selecciona un servicio</option>
+                <option value="celulitis">Tratamiento para Celulitis | 💲 | 230.000 |</option>
+                <option value="pestanas">Extensión de Pestañas | 💲 | 80.000 |</option>
+                <option value="limpieza-facial">Limpieza Facial | 💲 | 100.000 |</option>
+                <option value="limpieza-profunda">Limpieza Facial Profunda | 💲 | 130.000 |</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sección de fecha y hora -->
+          <div class="form-section">
+            <h2 class="section-heading">Fecha y Hora</h2>
+            
+            <!-- Calendario -->
+            <div class="form-group">
+              <label class="form-label">Selecciona la Fecha</label>
+              <div class="calendar-wrapper">
+                <div class="calendar-header">
+                  <button type="button" class="calendar-nav-button" id="prev-month">‹</button>
+                  <div class="calendar-month-year" id="month-year">Octubre 2025</div>
+                  <button type="button" class="calendar-nav-button" id="next-month">›</button>
+                </div>
+                <div class="calendar-weekdays">
+                  <div class="calendar-weekday">Dom</div>
+                  <div class="calendar-weekday">Lun</div>
+                  <div class="calendar-weekday">Mar</div>
+                  <div class="calendar-weekday">Mié</div>
+                  <div class="calendar-weekday">Jue</div>
+                  <div class="calendar-weekday">Vie</div>
+                  <div class="calendar-weekday">Sáb</div>
+                </div>
+                <div class="calendar-days" id="calendar-days">
+                  <!-- Los días se generan aquí -->
+                  <div class="calendar-day calendar-day-empty"></div>
+                  <div class="calendar-day calendar-day-empty"></div>
+                  <div class="calendar-day calendar-day-empty"></div>
+                  <div class="calendar-day">1</div>
+                  <div class="calendar-day">2</div>
+                  <div class="calendar-day">3</div>
+                  <div class="calendar-day">4</div>
+                  <div class="calendar-day">5</div>
+                  <div class="calendar-day">6</div>
+                  <div class="calendar-day">7</div>
+                  <div class="calendar-day">8</div>
+                  <div class="calendar-day">9</div>
+                  <div class="calendar-day">10</div>
+                  <div class="calendar-day">11</div>
+                  <div class="calendar-day">12</div>
+                  <div class="calendar-day">13</div>
+                  <div class="calendar-day">14</div>
+                  <div class="calendar-day calendar-day-selected">15</div>
+                  <div class="calendar-day">16</div>
+                  <div class="calendar-day">17</div>
+                  <div class="calendar-day">18</div>
+                  <div class="calendar-day">19</div>
+                  <div class="calendar-day">20</div>
+                  <div class="calendar-day">21</div>
+                  <div class="calendar-day">22</div>
+                  <div class="calendar-day">23</div>
+                  <div class="calendar-day">24</div>
+                  <div class="calendar-day">25</div>
+                  <div class="calendar-day">26</div>
+                  <div class="calendar-day">27</div>
+                  <div class="calendar-day">28</div>
+                  <div class="calendar-day">29</div>
+                  <div class="calendar-day">30</div>
+                  <div class="calendar-day">31</div>
+                </div>
+              </div>
+              <input type="hidden" id="fecha" name="fecha" value="2025-10-15" required>
+            </div>
+
+            <!-- Selección de horario -->
+            <div class="form-group">
+              <label for="horario" class="form-label">Horario Preferido</label>
+              <div class="time-slots">
+                <input type="radio" id="time-9" name="horario" value="9:00" class="time-radio" required>
+                <label for="time-9" class="time-slot">9:00 AM</label>
+                
+                <input type="radio" id="time-10" name="horario" value="10:00" class="time-radio">
+                <label for="time-10" class="time-slot">10:00 AM</label>
+                
+                <input type="radio" id="time-11" name="horario" value="11:00" class="time-radio">
+                <label for="time-11" class="time-slot">11:00 AM</label>
+                
+                <input type="radio" id="time-12" name="horario" value="12:00" class="time-radio">
+                <label for="time-12" class="time-slot">12:00 PM</label>
+                
+                <input type="radio" id="time-14" name="horario" value="14:00" class="time-radio">
+                <label for="time-14" class="time-slot">2:00 PM</label>
+                
+                <input type="radio" id="time-15" name="horario" value="15:00" class="time-radio">
+                <label for="time-15" class="time-slot">3:00 PM</label>
+                
+                <input type="radio" id="time-16" name="horario" value="16:00" class="time-radio">
+                <label for="time-16" class="time-slot">4:00 PM</label>
+                
+                <input type="radio" id="time-17" name="horario" value="17:00" class="time-radio">
+                <label for="time-17" class="time-slot">5:00 PM</label>
+                
+                <input type="radio" id="time-18" name="horario" value="18:00" class="time-radio">
+                <label for="time-18" class="time-slot">6:00 PM</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección de notas adicionales -->
+          <div class="form-section">
+            <div class="form-group">
+              <label for="notas" class="form-label">Notas Adicionales (Opcional)</label>
+              <textarea 
+                id="notas" 
+                name="notas" 
+                class="form-textarea"
+                placeholder="¿Alguna indicación especial?"
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Botón para enviar -->
+          <div class="form-actions">
+            <button type="submit" class="form-submit-button">
+              Confirmar Reserva
+            </button>
+          </div>
+
+          <!-- Información de contacto en el pie -->
+          <div class="form-footer">
+            <p class="footer-text">
+              ¿Tienes dudas? Escríbenos al 
+              <a href="https://wa.me/1234567890" class="footer-link">WhatsApp</a>
+            </p>
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- Lado derecho - Tarjeta de información -->
+      <div class="info-card">
+        <div class="info-content">
+          <div class="info-icon">✨</div>
+          <h2 class="info-title">¿Por qué elegirnos?</h2>
+          
+          <div class="info-features">
+            <div class="info-feature">
+              <div class="feature-icon">💆‍♀️</div>
+              <div class="feature-content">
+                <h3 class="feature-title">Profesionales Certificadas</h3>
+                <p class="feature-description">Especialistas con años de experiencia</p>
+              </div>
+            </div>
+
+            <div class="info-feature">
+              <div class="feature-icon">✨</div>
+              <div class="feature-content">
+                <h3 class="feature-title">Productos de Calidad</h3>
+                <p class="feature-description">Utilizamos las mejores marcas del mercado</p>
+              </div>
+            </div>
+
+            <div class="info-feature">
+              <div class="feature-icon">🌿</div>
+              <div class="feature-content">
+                <h3 class="feature-title">Ambiente Relajante</h3>
+                <p class="feature-description">Espacio diseñado para tu comodidad</p>
+              </div>
+            </div>
+
+            <div class="info-feature">
+              <div class="feature-icon">⭐</div>
+              <div class="feature-content">
+                <h3 class="feature-title">Resultados Garantizados</h3>
+                <p class="feature-description">Satisfacción de nuestras clientas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-contact">
+            <h3 class="contact-title">Contáctanos</h3>
+            <p class="contact-detail">📱 WhatsApp: +57 300 8749840</p>
+            <p class="contact-detail">📧 Email: info@stilolik.com</p>
+            <p class="contact-detail">🕐 Lun - Sáb: 9:00 AM - 7:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ...contenido del formulario... -->
+
+<script>
+  document.querySelectorAll('.calendar-day').forEach(function(day) {
+    day.addEventListener('click', function() {
+      document.querySelectorAll('.calendar-day').forEach(function(d) {
+        d.classList.remove('calendar-day-selected');
+      });
+      day.classList.add('calendar-day-selected');
+    });
+  });
+</script>
+
+</body>
+</html>
